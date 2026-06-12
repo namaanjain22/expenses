@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#111827" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ExpenseMate Pro" />
+  <title>ExpenseMate Pro</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="hero-card">
+      <div>
+        <p class="eyebrow">Smart Expense Tracker</p>
+        <h1>ExpenseMate</h1>
+        <p class="subtitle">Track daily expenses, budgets, reports and voice entries in one clean app.</p>
+      </div>
+      <div class="hero-actions">
+        <button id="themeBtn" class="circle-btn" aria-label="Toggle dark mode">🌙</button>
+        <button id="voiceBtn" class="circle-btn" aria-label="Add by voice">🎙️</button>
+      </div>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="dashboard">Dashboard</button>
+      <button class="tab" data-tab="reports">Reports</button>
+      <button class="tab" data-tab="budget">Budget</button>
+      <button class="tab" data-tab="tools">Tools</button>
+    </nav>
+
+    <section id="dashboard" class="tab-panel active">
+      <section class="stats-grid">
+        <div class="stat-card dark">
+          <span>Today</span>
+          <strong id="todayTotal">₹0</strong>
+        </div>
+        <div class="stat-card">
+          <span>This Week</span>
+          <strong id="weekTotal">₹0</strong>
+        </div>
+        <div class="stat-card">
+          <span>This Month</span>
+          <strong id="monthTotal">₹0</strong>
+        </div>
+        <div class="stat-card">
+          <span>Budget Left</span>
+          <strong id="budgetLeft">₹0</strong>
+        </div>
+      </section>
+
+      <section class="quick-card">
+        <div class="section-head">
+          <h2>One-tap Entry</h2>
+          <span class="mini-text">Tap to add common spends</span>
+        </div>
+        <div id="quickButtons" class="quick-grid"></div>
+      </section>
+
+      <section class="input-card">
+        <h2>Add Expense</h2>
+        <div class="field">
+          <label>Expense name</label>
+          <input id="titleInput" type="text" placeholder="Lunch, Metro, Coffee" />
+        </div>
+        <div class="field">
+          <label>Amount</label>
+          <input id="amountInput" type="number" inputmode="decimal" placeholder="₹ 0" />
+        </div>
+        <div class="field">
+          <label>Category</label>
+          <select id="categoryInput"></select>
+        </div>
+        <button id="addBtn" class="primary-btn">Save Expense</button>
+        <p id="voiceText" class="hint">Voice example: “Spent ₹120 on lunch” or “Coffee 80 drink”</p>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2>Recent Expenses</h2>
+          <button id="clearBtn" class="text-btn danger">Clear all</button>
+        </div>
+        <div id="expenseList" class="expense-list"></div>
+      </section>
+    </section>
+
+    <section id="reports" class="tab-panel">
+      <section class="section">
+        <h2>Reports</h2>
+        <div class="report-grid">
+          <div class="report-card"><span>Daily</span><strong id="dailyReport">₹0</strong></div>
+          <div class="report-card"><span>Weekly</span><strong id="weeklyReport">₹0</strong></div>
+          <div class="report-card"><span>Monthly</span><strong id="monthlyReport">₹0</strong></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Category Breakdown</h2>
+        <div id="categoryList" class="category-list"></div>
+      </section>
+
+      <section class="section">
+        <h2>Analytics Chart</h2>
+        <canvas id="categoryChart" width="420" height="240"></canvas>
+        <p class="hint">Chart updates automatically from your expenses.</p>
+      </section>
+    </section>
+
+    <section id="budget" class="tab-panel">
+      <section class="section">
+        <h2>Budget Limit</h2>
+        <div class="field">
+          <label>Monthly budget</label>
+          <input id="budgetInput" type="number" inputmode="decimal" placeholder="Example: 10000" />
+        </div>
+        <button id="saveBudgetBtn" class="primary-btn">Save Budget</button>
+        <div class="budget-box">
+          <div>
+            <span>Used this month</span>
+            <strong id="budgetUsed">₹0</strong>
+          </div>
+          <div>
+            <span>Status</span>
+            <strong id="budgetStatus">No budget</strong>
+          </div>
+        </div>
+        <div class="progress">
+          <div id="budgetProgress" class="progress-fill"></div>
+        </div>
+        <p id="budgetAlert" class="alert-text">Set your monthly budget to get alerts.</p>
+      </section>
+
+      <section class="section">
+        <h2>Reminders</h2>
+        <p class="hint">Browser reminders work only when notifications are allowed. iPhone PWA support can vary by iOS version.</p>
+        <button id="enableReminderBtn" class="secondary-btn">Enable Daily Reminder</button>
+      </section>
+    </section>
+
+    <section id="tools" class="tab-panel">
+      <section class="section">
+        <h2>Export</h2>
+        <div class="tool-grid">
+          <button id="exportCSVBtn" class="secondary-btn">Export Excel CSV</button>
+          <button id="exportPDFBtn" class="secondary-btn">Export PDF</button>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Backup / Restore</h2>
+        <p class="hint">Use this instead of iCloud sync in PWA. Export backup and import it on another phone/browser.</p>
+        <div class="tool-grid">
+          <button id="backupBtn" class="secondary-btn">Download Backup</button>
+          <label class="secondary-btn upload-label">
+            Import Backup
+            <input id="importInput" type="file" accept=".json" hidden />
+          </label>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Install on iPhone</h2>
+        <ol class="steps">
+          <li>Open this app link in Safari.</li>
+          <li>Tap Share button.</li>
+          <li>Tap Add to Home Screen.</li>
+          <li>Tap Add.</li>
+        </ol>
+      </section>
+    </section>
+  </main>
+
+  <div id="toast" class="toast">Saved</div>
+  <script src="app.js"></script>
+</body>
+</html>
